@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Rangkai Kata</string>
+    <string name="auth_welcome_title">Rangkai Kata</string>
+    <string name="auth_welcome_subtitle">Asah kosakata bahasa Indonesia lewat permainan menyusun huruf, tantangan kilat, dan tebak kata harian.</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_signing_in">Menghubungkan akun...</string>
+    <string name="auth_sync_note">Skor, koin petunjuk, dan level tersimpan aman di akun Anda.</string>
+    <string name="nav_play">Bermain</string>
+    <string name="nav_dictionary">Kamus</string>
+    <string name="nav_profile">Profil</string>
+    <string name="error_generic_firestore">Gagal menyinkronkan data. Periksa koneksi internet Anda.</string>
+</resources>

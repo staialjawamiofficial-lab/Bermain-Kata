@@ -1,0 +1,6 @@
+{
+  "name": "Rangkai Kata",
+  "description": "Game menyusun huruf menjadi kata bahasa Indonesia dengan level bertahap, petunjuk, kombo skor, dan progres tersimpan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

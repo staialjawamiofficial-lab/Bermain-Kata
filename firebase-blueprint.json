@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Cloud-synced player progress, coin balance, high scores, and unlocked levels for Rangkai Kata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown in greeting and stats."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Cumulative score across all game modes."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Word coins earned and spent on letter hints."
+        },
+        "highestLevel": {
+          "type": "integer",
+          "description": "Highest unlocked Adventure level index (1-based)."
+        },
+        "completedLevels": {
+          "type": "array",
+          "description": "List of completed Adventure level numbers (bounded to 50)."
+        },
+        "blitzBestScore": {
+          "type": "integer",
+          "description": "Personal best score in 60-second Tantangan Kilat mode."
+        },
+        "katlaWins": {
+          "type": "integer",
+          "description": "Total 5-letter Tebak Kata (Katla) puzzles solved."
+        },
+        "wordsSolved": {
+          "type": "integer",
+          "description": "Total valid Indonesian words formed across sessions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest progress update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "totalScore",
+        "coins",
+        "highestLevel",
+        "completedLevels",
+        "blitzBestScore",
+        "katlaWins",
+        "wordsSolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Immutable record of a completed Adventure level, Blitz round, or Katla puzzle.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["ADVENTURE", "BLITZ", "KATLA"],
+          "description": "Game mode played."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Points earned in this session."
+        },
+        "wordsCount": {
+          "type": "integer",
+          "description": "Number of words solved in this session."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Human-readable session summary in Indonesian."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session ended (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "score",
+        "wordsCount",
+        "detail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Per-user game progress document isolated to the authenticated owner."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Per-user history of completed word puzzle sessions."
+    }
+  }
+}
